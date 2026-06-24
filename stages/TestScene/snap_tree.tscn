@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://k76q1t7433n2"]
+
+[ext_resource type="Texture2D" uid="uid://duhvw5pve1s00" path="res://assets/misc/pattern.png" id="1_lerkf"]
+[ext_resource type="PackedScene" uid="uid://ce7vysyvondf8" path="res://addons/godot-xr-tools/objects/snap_zone.tscn" id="2_0ao36"]
+[ext_resource type="PackedScene" uid="uid://da2qgxxwwitl6" path="res://addons/godot-xr-tools/objects/highlight/highlight_ring.tscn" id="3_0ao36"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_12lxb"]
+margin = 0.01
+height = 0.4
+radius = 0.01
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hcvgn"]
+height = 0.3
+radius = 0.01
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0n7nf"]
+albedo_color = Color(0.51073736, 0.3288738, 0.11516198, 1)
+albedo_texture = ExtResource("1_lerkf")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tdvam"]
+top_radius = 0.01
+bottom_radius = 0.01
+height = 0.4
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_uyycp"]
+material = SubResource("StandardMaterial3D_0n7nf")
+top_radius = 0.01
+bottom_radius = 0.01
+height = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_d1ds3"]
+top_radius = 0.005
+bottom_radius = 0.005
+height = 0.05
+
+[node name="SnapTree" type="StaticBody3D" unique_id=1783458438]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=832346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20000005, 0)
+shape = SubResource("CylinderShape3D_12lxb")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1608095173]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("CylinderShape3D_hcvgn")
+
+[node name="BaseMesh" type="MeshInstance3D" parent="." unique_id=1820365332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+material_override = SubResource("StandardMaterial3D_0n7nf")
+mesh = SubResource("CylinderMesh_tdvam")
+
+[node name="TMesh" type="MeshInstance3D" parent="." unique_id=440105992]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("CylinderMesh_uyycp")
+
+[node name="Attach01" type="MeshInstance3D" parent="." unique_id=315681041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, 0.325, 0)
+material_override = SubResource("StandardMaterial3D_0n7nf")
+mesh = SubResource("CylinderMesh_d1ds3")
+
+[node name="SnapZone" parent="Attach01" unique_id=1731124733 instance=ExtResource("2_0ao36")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+grab_distance = 0.1
+snap_require = "Cube"
+
+[node name="HighlightRing" parent="Attach01/SnapZone" unique_id=559746504 instance=ExtResource("3_0ao36")]
+
+[node name="Attach02" type="MeshInstance3D" parent="." unique_id=1126162562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 0.325, 0)
+material_override = SubResource("StandardMaterial3D_0n7nf")
+mesh = SubResource("CylinderMesh_d1ds3")
+
+[node name="SnapZone" parent="Attach02" unique_id=1949691327 instance=ExtResource("2_0ao36")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+grab_distance = 0.1
+snap_require = "Cube"
+
+[node name="HighlightRing" parent="Attach02/SnapZone" unique_id=1688316614 instance=ExtResource("3_0ao36")]
+
+[node name="Label3D" type="Label3D" parent="." unique_id=582767193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46115172, 0)
+pixel_size = 0.001
+text = "Hang a cube on the tree"
